@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双向匹配 · 易技 SkillSwap</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">双向匹配</span>
+    <h1>谁能教你，你能教谁</h1>
+    <p>普通平台只回答「谁教吉他」。易技多问一句：<b>这个人想学的东西，你会不会？</b>
+       两边都能成立的，才不用花钱。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap cols">
+    <!-- 侧栏筛选 -->
+    <aside class="side-card">
+      <form id="filters" onsubmit="return false">
+        <h4>只看</h4>
+        <label class="radio-row"><input type="checkbox" id="fDouble"> 只看双向互补（不用技点）</label>
+        <label class="radio-row"><input type="checkbox" id="fOverlap"> 时段有重合</label>
+        <label class="radio-row"><input type="checkbox" id="fNear"> 3 km 内可线下</label>
+
+        <div style="height:1px;background:var(--line-2);margin:16px 0"></div>
+
+        <h4>形式</h4>
+        <label class="radio-row"><input type="radio" name="mode" value="all" checked> 不限</label>
+        <label class="radio-row"><input type="radio" name="mode" value="线上"> 线上就行</label>
+        <label class="radio-row"><input type="radio" name="mode" value="线下"> 只能线下</label>
+
+        <div style="height:1px;background:var(--line-2);margin:16px 0"></div>
+
+        <h4>排序</h4>
+        <div class="select-wrap">
+          <select class="inp" id="fSort" style="height:38px;font-size:13.5px">
+            <option value="score">匹配度最高</option>
+            <option value="dist">离我最近</option>
+            <option value="credit">信用分最高</option>
+            <option value="swaps">交换次数最多</option>
+          </select>
+        </div>
+
+        <div style="height:1px;background:var(--line-2);margin:16px 0"></div>
+        <h4>匹配度怎么算</h4>
+        <div style="font-size:12px;color:var(--ink-3);line-height:1.9">
+          双向互补 <b style="color:var(--ink)">52</b> · 单向 <b style="color:var(--ink)">22–26</b><br>
+          时段重合 每段 <b style="color:var(--ink)">+7</b>（上限 14）<br>
+          线上 <b style="color:var(--ink)">+6</b> / ≤2km <b style="color:var(--ink)">+10</b><br>
+          信用分 <b style="color:var(--ink)">最多 +12</b>
+        </div>
+      </form>
+    </aside>
+
+    <!-- 列表 -->
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap">
+        <div id="summary" style="font-size:13.5px;color:var(--ink-2)"></div>
+        <button class="btn btn-ghost btn-xs" onclick="openProfile('u1')">先看一个技能名片长什么样</button>
+      </div>
+      <div class="match-grid" id="list" style="grid-template-columns:repeat(2,1fr)"></div>
+
+      <div class="card" style="margin-top:24px;padding:22px;background:#F7F2E7;border-color:#E7DCC8">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="color:var(--terra);flex:0 0 auto;margin-top:2px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v5M12 16h.01"/></svg>
+          </span>
+          <div>
+            <b style="font-size:14.5px">找不到人怎么办</b>
+            <p style="font-size:13px;color:var(--ink-2);line-height:1.8;margin-top:6px">
+              这是技能互换最难的地方：<b>双重巧合</b>——你想学的，得正好是对方想学的。
+              人少的时候，这个概率很低。所以我们准备了三条降级路径：
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <span class="tag tag-gold tag-sm">技点单向兑换</span>
+              <span class="tag tag-gold tag-sm">相近技能引路人</span>
+              <span class="tag tag-gold tag-sm">线下 8 人技能局</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script>
+mountNav('match');
+mountFooter();
+
+let RANKED = ranked(ME);
+
+function apply(){
+  const dbl = document.getElementById('fDouble').checked;
+  const ovl = document.getElementById('fOverlap').checked;
+  const near = document.getElementById('fNear').checked;
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  const sort = document.getElementById('fSort').value;
+
+  let rows = RANKED.filter(({u,m}) => {
+    if (dbl && !m.double) return false;
+    if (ovl && !m.overlap.length) return false;
+    if (near && !(u.mode === '线下' && u.dist <= 3)) return false;
+    if (mode === '线上' && u.mode !== '线上') return false;
+    if (mode === '线下' && u.mode !== '线下') return false;
+    return true;
+  });
+
+  if (sort === 'dist') rows.sort((a,b) => (a.u.dist||0) - (b.u.dist||0));
+  if (sort === 'credit') rows.sort((a,b) => b.u.credit - a.u.credit);
+  if (sort === 'swaps') rows.sort((a,b) => b.u.swaps - a.u.swaps);
+  if (sort === 'score') rows.sort((a,b) => b.m.score - a.m.score);
+
+  const dblCount = rows.filter(r => r.m.double).length;
+  document.getElementById('summary').innerHTML =
+    `找到 <b style="color:var(--ink)">${rows.length}</b> 位技能者，其中 <b style="color:var(--green)">${dblCount}</b> 位与你双向互补 · 勾上「只看双向互补」就只剩这几位`;
+
+  document.getElementById('list').innerHTML = rows.length
+    ? rows.map(({u,m}) => matchCardHTML(u,m)).join('')
+    : `<div class="card" style="padding:40px;text-align:center;grid-column:1/-1">
+         <p style="font-size:14px;color:var(--ink-2)">这个条件下暂时没人。</p>
+         <p style="font-size:13px;color:var(--ink-3);margin-top:6px">试着放宽「只看双向互补」，或者去技能局看看。</p>
+       </div>`;
+}
+
+document.getElementById('filters').addEventListener('change', apply);
+apply();
+initReveal();
+</script>
+</body>
+</html>
