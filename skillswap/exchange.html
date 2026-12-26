@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的交换 · 易技 SkillSwap</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">我的交换</span>
+    <h1>交换进行中</h1>
+    <p>每节课都有明确目标，按次打卡。教出去的时间会变成技点——即使对方教不了你什么，你也没白教。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap cols" style="grid-template-columns:320px 1fr">
+
+    <!-- 侧栏 -->
+    <aside>
+      <div class="coin-card">
+        <div class="lbl">技点余额</div>
+        <div class="amt" id="coinAmt">6.5<small>技点</small></div>
+        <div class="hint">1 技点 = 1 小时教学。<br>教出去的时间存进时间银行，随时兑换任何人的课。</div>
+        <div class="coin-acts">
+          <button onclick="toast('已跳转充值：1 技点 ≈ ¥15，仅用于补差额')">买技点</button>
+          <button onclick="document.getElementById('tab-all').click();window.scrollTo({top:400,behavior:'smooth'})">看明细</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:20px;margin-bottom:16px">
+        <h4 style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px">本周待办</h4>
+        <div id="todo" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+
+      <div class="card" style="padding:20px;background:#F7F2E7;border-color:#E7DCC8">
+        <div style="display:flex;gap:9px;align-items:center;color:var(--green);margin-bottom:9px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <b style="font-size:13.5px;color:var(--ink)">交换守则</b>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-2);line-height:1.8">
+          1. 双方各押 1 技点，按时完成自动退回<br>
+          2. 提前 12 小时取消不算违约<br>
+          3. 线下首次见面建议在公共场所<br>
+          4. 连续 2 次无故爽约，暂停匹配 30 天
+        </p>
+      </div>
+    </aside>
+
+    <!-- 主区 -->
+    <div>
+      <div class="filter-bar" style="margin-bottom:18px" id="tabs">
+        <button class="chip on" data-s="all" id="tab-all">全部</button>
+        <button class="chip" data-s="pending">待确认</button>
+        <button class="chip" data-s="active">进行中</button>
+        <button class="chip" data-s="review">待评价</button>
+        <button class="chip" data-s="done">已完成</button>
+      </div>
+      <div id="list"></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script>
+mountNav('exchange');
+mountFooter();
+
+let curTab = 'all';
+
+const STATUS = {
+  pending: { t: '待确认', c: 'tag-gold' },
+  active:  { t: '进行中', c: 'tag-green' },
+  review:  { t: '待评价', c: 'tag-terra' },
+  done:    { t: '已完成', c: 'tag-line' }
+};
+
+function xcardHTML(x){
+  const u = userById(x.who);
+  const st = STATUS[x.status];
+  const pct = Math.round(x.done / x.times * 100);
+
+  let act = '';
+  if (x.status === 'pending') {
+    act = `<button class="btn btn-ghost btn-sm" onclick="toast('已提醒 ${u.name}。若 48 小时未确认，邀约会自动失效')">提醒 TA</button>
+           <button class="btn btn-primary btn-sm" onclick="toast('已确认，交换进入进行中')">我也确认了</button>`;
+  } else if (x.status === 'active') {
+    act = `<button class="btn btn-ghost btn-sm" onclick="toast('已打开会议链接（演示）')">进入课堂</button>
+           <button class="btn btn-primary btn-sm" onclick="finish(${x.id ? `'${x.id}'` : 'null'})">完成本次课</button>`;
+  } else if (x.status === 'review') {
+    act = `<button class="btn btn-terra btn-sm" onclick="openRate('${x.id}')">去评价，结算技点</button>`;
+  } else {
+    act = `<button class="btn btn-ghost btn-sm" onclick="openDeal('${x.who}')">再约一次</button>`;
+  }
+
+  return `
+  <div class="xcard">
+    <div class="xcard-top">
+      ${avatar(u)}
+      <div style="min-width:0">
+        <div style="font-size:14.5px;font-weight:600">${u.name}
+          <span style="font-size:12px;color:var(--ink-3);font-weight:400">· ${u.role}</span>
+        </div>
+        <div style="font-size:12px;color:var(--ink-3)">${x.mode} · 每次 ${x.minutes} 分钟</div>
+      </div>
+      <span class="tag ${st.c} tag-sm" style="margin-left:auto">${st.t}</span>
+    </div>
+
+    <div class="xpair">
+      <div class="box"><div class="lbl">你教</div><div class="val">${x.withTeach}</div></div>
+      <div class="mid">${ICON.swap}</div>
+      <div class="box"><div class="lbl">TA 教</div><div class="val">${x.withLearn}</div></div>
+    </div>
+
+    ${x.status === 'done' ? '' : `
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <div class="xmeta">
+        <span>进度 ${x.done}/${x.times} 次</span>
+        <span>下次：${x.nextAt}</span>
+        <span>${x.status === 'review' ? '技点待结算 +2' : '已押 1 技点'}</span>
+      </div>`}
+
+    <div style="font-size:13px;color:var(--ink-2);line-height:1.75;margin-top:12px">${x.note}</div>
+
+    ${x.status === 'active' || x.status === 'review' ? `
+      <div class="agenda">
+        ${x.agenda.map((a,i) => `<label class="${i < x.done ? 'done' : ''}"><input type="checkbox" ${i < x.done ? 'checked' : ''} onchange="toast('已记录')"><span>${a}</span></label>`).join('')}
+      </div>` : ''}
+
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">${act}</div>
+  </div>`;
+}
+
+function draw(){
+  document.getElementById('coinAmt').innerHTML = STATE.coins.toFixed(1) + '<small>技点</small>';
+  const rows = STATE.exchanges.filter(x => curTab === 'all' || x.status === curTab);
+  document.getElementById('list').innerHTML = rows.length
+    ? rows.map(xcardHTML).join('')
+    : `<div class="card" style="padding:44px;text-align:center">
+         <p style="font-size:14px;color:var(--ink-2)">这一类还没有记录。</p>
+         <a class="link-arrow" href="match.html" style="margin-top:10px">去找人换 →</a>
+       </div>`;
+
+  const pend = STATE.exchanges.filter(x => x.status === 'pending');
+  const rev = STATE.exchanges.filter(x => x.status === 'review');
+  const actv = STATE.exchanges.filter(x => x.status === 'active');
+  document.getElementById('todo').innerHTML = [
+    ...pend.map(x => `待确认：${userById(x.who).name} · ${x.withLearn}`),
+    ...actv.map(x => `${x.nextAt.split('（')[0]}：${userById(x.who).name} 的课`),
+    ...rev.map(x => `评价 ${userById(x.who).name}，结算 +2 技点`)
+  ].map(t => `<div style="display:flex;gap:9px;font-size:12.5px;color:var(--ink-2);line-height:1.6">
+      <span style="width:5px;height:5px;border-radius:50%;background:var(--terra);margin-top:8px;flex:0 0 auto"></span>
+      <span>${t}</span></div>`).join('') || '<div style="font-size:12.5px;color:var(--ink-3)">暂无待办</div>';
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  curTab = b.dataset.s;
+  document.querySelectorAll('#tabs .chip').forEach(c => c.classList.toggle('on', c === b));
+  draw();
+});
+
+function finish(id){
+  const x = STATE.exchanges.find(e => e.id === id);
+  if (!x) return;
+  x.done += 1;
+  if (x.done >= x.times) { x.status = 'review'; x.nextAt = '已完成 · 等待互评'; }
+  saveState(STATE);
+  draw();
+  toast(x.status === 'review' ? '全部课程完成，去互相评价吧' : `已打卡第 ${x.done} 次，还剩 ${x.times - x.done} 次`);
+}
+
+let rateTarget = null;
+function openRate(id){
+  rateTarget = id;
+  const x = STATE.exchanges.find(e => e.id === id);
+  const u = userById(x.who);
+  const o = ensureOverlay();
+  $('#modal').innerHTML = `
+    <div class="modal-head">
+      <div><h3>评价 ${u.name}</h3><p>你教 TA ${x.withTeach}，TA 教你 ${x.withLearn}</p></div>
+      <button class="close-x" onclick="closeModal()">${ICON.close}</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:20px" id="stars">
+        ${[1,2,3,4,5].map(i => `<button data-v="${i}" style="font-size:26px;color:${i<=5?'var(--gold)':'#E0D8C8'};line-height:1">★</button>`).join('')}
+      </div>
+      <div class="field">
+        <label>一句话说说这次交换</label>
+        <textarea class="inp" rows="3" placeholder="TA 教得怎么样？哪里有用，哪里还可以更好？">讲得很清楚，每个动作都拆开演示，还录了视频让我回去练。下次想学扫弦。</textarea>
+      </div>
+      <div class="note-box" style="display:flex;gap:10px">
+        <span style="color:var(--green);flex:0 0 auto;margin-top:2px">${ICON.coin}</span>
+        <span>评价完成后：押金 1 技点退回，另结算 <b>+2 技点</b>（本次 2 次课）。双方都评价后才会公开，避免报复性差评。</span>
+      </div>
+      <div class="form-actions" style="border:0;padding-top:12px">
+        <button class="btn btn-primary" style="flex:1" onclick="doRate()">提交评价并结算</button>
+      </div>
+    </div>`;
+  o.classList.add('show');
+}
+function doRate(){
+  const x = STATE.exchanges.find(e => e.id === rateTarget);
+  if (x) { x.status = 'done'; x.note = '双方已互评。+2 技点已到账。'; x.nextAt = '已完成'; }
+  STATE.coins += 2;
+  saveState(STATE);
+  closeModal(); draw();
+  toast('评价已提交，+2 技点已到账');
+}
+
+draw();
+initReveal();
+</script>
+</body>
+</html>

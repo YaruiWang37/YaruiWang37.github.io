@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发布技能 · 易技 SkillSwap</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">发布技能</span>
+    <h1>写下两栏，就有人来找你</h1>
+    <p>左边是你能给的，右边是你要的。<b>这两栏越具体，匹配越准</b>——
+       「会摄影」没人找你，「能用手机在室内逆光拍出能当头像的照片」会有人。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap" style="max-width:940px">
+    <div class="form-card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
+        <!-- 我能教 -->
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+            <span class="tag tag-green">我能教</span>
+            <span style="font-size:12px;color:var(--ink-3)">最多 3 个</span>
+          </div>
+          <div class="field">
+            <label>技能名称</label>
+            <div class="skill-input">
+              <input class="inp" id="teachInput" placeholder="输入技能，如「吉他」" autocomplete="off">
+              <div class="sugg" id="teachSugg"></div>
+            </div>
+            <div class="picked" id="teachPicked"></div>
+          </div>
+          <div class="field">
+            <label>熟练度</label>
+            <div class="select-wrap">
+              <select class="inp" id="teachLevel">
+                <option>入门可教 · 会一点就能带人起步</option>
+                <option selected>可教学 · 有教学或带人经验</option>
+                <option>专业 · 可收费 / 在职从业</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>你能给什么 <span class="hint">说人话，别写形容词</span></label>
+            <textarea class="inp" id="teachDesc" rows="3">不聊器材参数。带你在天桥、楼梯口、茶餐厅门口各拍一组，教你怎么看光从哪来。用你现在的手机就够，回去交 5 张作业我逐张改。</textarea>
+          </div>
+        </div>
+
+        <!-- 我想学 -->
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+            <span class="tag tag-terra">我想学</span>
+            <span style="font-size:12px;color:var(--ink-3)">最多 3 个</span>
+          </div>
+          <div class="field">
+            <label>技能名称</label>
+            <div class="skill-input">
+              <input class="inp" id="learnInput" placeholder="输入技能，如「粤语」" autocomplete="off">
+              <div class="sugg" id="learnSugg"></div>
+            </div>
+            <div class="picked" id="learnPicked"></div>
+          </div>
+          <div class="field">
+            <label>我的水平</label>
+            <div class="select-wrap">
+              <select class="inp" id="learnLevel">
+                <option selected>零基础 · 完全的门外汉</option>
+                <option>有点基础 · 卡在某个坎上</option>
+                <option>进阶 · 想突破瓶颈</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>你想学到什么程度 <span class="hint">给对方一个明确终点</span></label>
+            <textarea class="inp" id="learnDesc" rows="3">想学到能在朋友聚会上完整弹唱一首歌，不用看谱。每周能练 3 次，一次 20 分钟。</textarea>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" style="margin:26px 0">
+
+      <div class="field">
+        <label>我能出门的时段 <span class="hint">至少选一个，这是匹配里权重第二高的</span></label>
+        <div class="timegrid" id="availBox">
+          <button type="button" data-v="工作日白天">工作日白天</button>
+          <button type="button" data-v="工作日晚上" class="on">工作日晚上</button>
+          <button type="button" data-v="周末上午">周末上午</button>
+          <button type="button" data-v="周末下午" class="on">周末下午</button>
+          <button type="button" data-v="周末晚上">周末晚上</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>能接受的形式</label>
+        <div class="timegrid" id="modeBox">
+          <button type="button" data-v="线上">线上</button>
+          <button type="button" data-v="线下">线下</button>
+          <button type="button" data-v="异步">异步（录屏 + 作业批改）</button>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0">
+        <label>活动范围</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <input class="inp" id="areaInput" value="九龙塘 · 城大附近" placeholder="常去的区域">
+          <input class="inp" id="radiusInput" value="3" placeholder="可接受的线下半径（km）" type="number" min="0">
+        </div>
+      </div>
+
+      <hr class="divider" style="margin:26px 0">
+
+      <label style="font-size:13px;font-weight:600;display:block;margin-bottom:10px">别人会看到的卡片</label>
+      <div class="preview-box">
+        <div style="display:flex;gap:14px;align-items:center">
+          <span class="avatar" style="background:#0F5C46;width:44px;height:44px;font-size:16px">满</span>
+          <div style="min-width:0">
+            <div style="font-size:15px;font-weight:600">小满 <span style="font-size:11.5px;color:var(--ink-3);font-weight:400">· 城大 MSc 在读</span></div>
+            <div style="font-size:12px;color:var(--ink-3)" id="pvMeta">九龙塘 · 线上 / 线下都可</div>
+          </div>
+          <span class="tag tag-gold tag-sm" style="margin-left:auto">信用 92</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:7px">我能教</div>
+            <div class="picked" id="pvTeach" style="margin:0"></div>
+          </div>
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:7px">我想学</div>
+            <div class="picked" id="pvLearn" style="margin:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" id="submitBtn">发布到技能广场</button>
+        <button class="btn btn-ghost" onclick="toast('草稿已保存到本地')">存草稿</button>
+        <span class="note">发布后随时可改。<br>不会公开你的联系方式。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script>
+mountNav('publish');
+mountFooter();
+
+const myTeach = [...ME.teach];
+const myLearn = [...ME.learn];
+
+function picker(inputId, suggId, boxId, list, max, color) {
+  const input = document.getElementById(inputId);
+  const sugg = document.getElementById(suggId);
+  const box = document.getElementById(boxId);
+
+  function draw(){
+    box.innerHTML = list.map(s => `<span class="pk" style="${color}"><span>${s}</span><button data-s="${s}">×</button></span>`).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      list.splice(list.indexOf(b.dataset.s), 1); draw(); preview();
+    });
+    // 预览同步
+    preview();
+  }
+  function add(s){
+    s = s.trim();
+    if (!s || list.includes(s)) return;
+    if (list.length >= max) { toast(`最多 ${max} 个，先删一个再加`); return; }
+    list.push(s); input.value = ''; sugg.classList.remove('show'); draw();
+  }
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (!q) { sugg.classList.remove('show'); return; }
+    const hits = SKILL_SUGGEST.filter(s => s.includes(q) && !list.includes(s)).slice(0,6);
+    sugg.innerHTML = hits.map(s => `<button data-s="${s}">${s}<span>${catOf(s)}</span></button>`).join('')
+      + (hits.length ? '' : `<div style="padding:10px;font-size:12.5px;color:var(--ink-3)">没有现成的，按回车也能加上</div>`);
+    sugg.classList.add('show');
+    sugg.querySelectorAll('button').forEach(b => b.onclick = () => add(b.dataset.s));
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); add(input.value); }
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.skill-input')) sugg.classList.remove('show');
+  });
+  draw();
+}
+
+function preview(){
+  const pt = document.getElementById('pvTeach');
+  const pl = document.getElementById('pvLearn');
+  if (!pt) return;
+  pt.innerHTML = myTeach.map(s => `<span class="tag tag-green">${s}</span>`).join('') || '<span style="font-size:12px;color:var(--ink-3)">还没填</span>';
+  pl.innerHTML = myLearn.map(s => `<span class="tag tag-terra">${s}</span>`).join('') || '<span style="font-size:12px;color:var(--ink-3)">还没填</span>';
+}
+
+picker('teachInput','teachSugg','teachPicked', myTeach, 3, '');
+picker('learnInput','learnSugg','learnPicked', myLearn, 3, '');
+preview();
+
+document.querySelectorAll('.timegrid').forEach(box => {
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    b.classList.toggle('on');
+    if (box.id === 'availBox') {
+      const on = Array.from(box.querySelectorAll('.on')).map(x => x.dataset.v);
+      document.getElementById('pvMeta').textContent = `九龙塘 · ${on.length ? on.join(' / ') : '未选时段'}`;
+    }
+  });
+});
+// 默认形式
+document.querySelectorAll('#modeBox button').forEach(b => {
+  if (b.dataset.v === '线下') b.classList.add('on');
+});
+
+document.getElementById('submitBtn').onclick = () => {
+  if (!myTeach.length || !myLearn.length) {
+    toast('左边和右边都至少填一个技能，才能匹配');
+    return;
+  }
+  ME.teach = [...myTeach];
+  ME.learn = [...myLearn];
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '已发布 ✓';
+  btn.disabled = true;
+  toast('已发布。已开始为你重算匹配，共找到 9 位可能的交换对象');
+  setTimeout(() => {
+    btn.textContent = '发布到技能广场';
+    btn.disabled = false;
+  }, 2600);
+};
+</script>
+</body>
+</html>

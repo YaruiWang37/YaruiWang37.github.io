@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技能名片 · 易技 SkillSwap</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">技能名片</span>
+    <h1>小满</h1>
+    <p>这张卡是别人在匹配列表里看到的全部。没有学历、没有公司，只有「会什么」和「靠不靠谱」。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap cols" style="grid-template-columns:1fr 340px">
+    <div>
+      <div class="idcard">
+        <div class="idcard-top">
+          <span class="avatar" style="background:#0F5C46;width:62px;height:62px;font-size:23px">满</span>
+          <div>
+            <h2>小满</h2>
+            <div class="sub">城大 MSc 在读 · 九龙塘 · 中国香港</div>
+          </div>
+          <span class="tag tag-gold" style="margin-left:auto">信用 92 · 优秀</span>
+        </div>
+
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.8;margin-top:18px">用手机拍出能直接发朋友圈的照片；帮同学把乱成一团的表格变干净。不聊器材参数，只教「怎么在现场找到光」。</p>
+
+        <div class="score">
+          <div><b>92</b><span>信用分</span></div>
+          <div><b>7</b><span>完成交换</span></div>
+          <div><b>5</b><span>教过的学员</span></div>
+          <div><b>4.9</b><span>收到评分</span></div>
+          <div><b>6.5</b><span>技点余额</span></div>
+        </div>
+
+        <div class="skill-col">
+          <h4>我能教</h4>
+          <div class="skillcol-list" id="teachList"></div>
+        </div>
+        <div class="skill-col">
+          <h4>我想学</h4>
+          <div class="skillcol-list" id="learnList"></div>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge">★ 创始技能者 · 首批 200 人</span>
+          <span class="badge">★ 连续履约 7 次</span>
+          <span class="badge">★ 教学评分 4.9</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:24px;margin-top:18px">
+        <h4 style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px">履约记录</h4>
+        <div style="position:relative;padding-left:22px">
+          <div style="position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line)"></div>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div style="position:relative">
+              <span style="position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #fff"></span>
+              <div style="font-size:13.5px;font-weight:600">教 温宁 · 手机摄影</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">2 次课全部完成 · 2026 年 10 月 · 5.0 分</div>
+            </div>
+            <div style="position:relative">
+              <span style="position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #fff"></span>
+              <div style="font-size:13.5px;font-weight:600">换 陈可 · Excel ↔ 粤语</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">4 次课进行中 · 已完成 1 次 · 2026 年 11 月</div>
+            </div>
+            <div style="position:relative">
+              <span style="position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #fff"></span>
+              <div style="font-size:13.5px;font-weight:600">换 Mia · 小红书 ↔ Figma</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">3 次课完成 · 2026 年 8 月 · 5.0 分</div>
+            </div>
+            <div style="position:relative">
+              <span style="position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #fff"></span>
+              <div style="font-size:13.5px;font-weight:600">换 老周 · Excel ↔ 咖啡手冲</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">1 次课完成 · 2026 年 6 月 · 5.0 分</div>
+            </div>
+            <div style="position:relative">
+              <span style="position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:#C7BFAE;box-shadow:0 0 0 3px #fff"></span>
+              <div style="font-size:13.5px;font-weight:600;color:var(--ink-3)">未完成 1 次 · 对方临时出差</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">主动取消，未扣信用的情形会记在这里</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:24px;margin-top:18px">
+        <h4 style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px">收到的评价（6）</h4>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="tag tag-line tag-sm">温宁</span>
+              <span style="color:var(--gold);font-size:12px">★★★★★</span>
+              <span style="font-size:11.5px;color:var(--ink-3);margin-left:auto">2026-10</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-2);line-height:1.8;margin-top:7px">她不是丢一堆参数给我，而是带我到天桥上站了十分钟，告诉我「先看光从哪来」。回去拍的照片被朋友问是不是换了手机。</p>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="tag tag-line tag-sm">Mia</span>
+              <span style="color:var(--gold);font-size:12px">★★★★★</span>
+              <span style="font-size:11.5px;color:var(--ink-3);margin-left:auto">2026-08</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-2);line-height:1.8;margin-top:7px">会先问我的账号想吸引谁，再给选题。改了我三篇笔记的标题，有一篇真的跑到了 8000 曝光。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 侧栏 -->
+    <aside>
+      <div class="card" style="padding:22px;position:sticky;top:86px">
+        <h4 style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px">信用分由什么构成</h4>
+        <div id="creditDetail" style="display:flex;flex-direction:column;gap:16px"></div>
+
+        <div style="height:1px;background:var(--line-2);margin:18px 0"></div>
+        <p style="font-size:12px;color:var(--ink-3);line-height:1.8">
+          没有押金、没有实名也能开始。但信用分低的人，在匹配里排后面——<b style="color:var(--ink)">用可见的代价替代准入门槛</b>。
+        </p>
+
+        <div style="height:1px;background:var(--line-2);margin:18px 0"></div>
+        <h4 style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px">可选认证</h4>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)">
+            <span style="color:var(--green)">✓</span> 学信网 / 学生证（仅校验在读）
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)">
+            <span style="color:var(--green)">✓</span> 作品集链接
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3)">
+            <span>○</span> 职业资格证（可选）
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script>
+mountNav('profile');
+mountFooter();
+
+document.getElementById('teachList').innerHTML = ME.teach.map((s,i) =>
+  `<span class="tag tag-green">${s}${i===0?' · 可教学':''}</span>`).join('');
+document.getElementById('learnList').innerHTML = ME.learn.map(s =>
+  `<span class="tag tag-terra">${s}</span>`).join('');
+
+document.getElementById('creditDetail').innerHTML = CREDIT_DETAIL.map(d => `
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px">
+      <span style="color:var(--ink-2)">${d.k}</span>
+      <b>${d.v}</b>
+    </div>
+    <div class="progress" style="margin:0"><i style="width:${d.w}%"></i></div>
+    <div style="font-size:11.5px;color:var(--ink-3);margin-top:5px">${d.d}</div>
+  </div>`).join('');
+
+initReveal();
+</script>
+</body>
+</html>
