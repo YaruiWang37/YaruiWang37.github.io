@@ -827,3 +827,13 @@ svg [stroke="#fff"]{ stroke:var(--on-chart); }
   a[href^="http"]::after{ content:" (" attr(href) ")"; font-size:6pt; color:#555; }
   *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
+
+/* ============================== OfferPilot 横向卡（第 7 张） ============================== */
+.hl.hl--wide{
+  grid-column:1 / -1; border-right:0; padding-right:0;
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);
+  column-gap:44px; align-items:start;
+}
+@media (max-width:980px){
+  .hl.hl--wide{ grid-template-columns:1fr; }
+}
